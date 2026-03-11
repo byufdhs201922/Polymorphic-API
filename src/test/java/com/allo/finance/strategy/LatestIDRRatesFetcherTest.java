@@ -49,7 +49,7 @@ class LatestIDRRatesFetcherTest {
         assertThat(lower).isEqualTo(upper);
     }
 
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings({"unchecked", "rawtypes"})
     @Test
     void fetchData_shouldReturnDataWithUsdBuySpreadIDR() {
         Map<String, Object> rates = new HashMap<>();
@@ -62,8 +62,8 @@ class LatestIDRRatesFetcherTest {
         apiResponse.put("rates", rates);
 
         when(webClient.get()).thenReturn((WebClient.RequestHeadersUriSpec) requestHeadersUriSpec);
-        when(requestHeadersUriSpec.uri(anyString())).thenReturn((WebClient.RequestHeadersSpec) requestHeadersSpec);
-        when(requestHeadersSpec.retrieve()).thenReturn(responseSpec);
+        when(((WebClient.RequestHeadersUriSpec) requestHeadersUriSpec).uri(anyString())).thenReturn((WebClient.RequestHeadersSpec) requestHeadersSpec);
+        when(((WebClient.RequestHeadersSpec) requestHeadersSpec).retrieve()).thenReturn(responseSpec);
         when(responseSpec.bodyToMono(any(ParameterizedTypeReference.class))).thenReturn(Mono.just(apiResponse));
 
         Map<String, Object> result = fetcher.fetchData();

@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
  *
  * Using ApplicationRunner (rather than @PostConstruct) ensures that the entire Spring context,
  * including all beans and dependency injection, is ready before data loading begins.
- * This prevents partial-initialization issues that can occur with @PostConstruct.
+ *s This prevents partial-initialization issues that can occur with @PostConstruct.
  */
 @Component
 public class FinanceDataRunner implements ApplicationRunner {

@@ -1,0 +1,13 @@
+C:\Users\Administrator\Documents\KERJA\2025\Kazokku\allo-finance\src\main\java\com\allo\finance\AlloFinanceApplication.java
+C:\Users\Administrator\Documents\KERJA\2025\Kazokku\allo-finance\src\main\java\com\allo\finance\config\WebClientFactoryBean.java
+C:\Users\Administrator\Documents\KERJA\2025\Kazokku\allo-finance\src\main\java\com\allo\finance\service\FinanceDataStore.java
+C:\Users\Administrator\Documents\KERJA\2025\Kazokku\allo-finance\src\main\java\com\allo\finance\strategy\LatestIDRRatesFetcher.java
+C:\Users\Administrator\Documents\KERJA\2025\Kazokku\allo-finance\src\main\java\com\allo\finance\config\FrankfurterProperties.java
+C:\Users\Administrator\Documents\KERJA\2025\Kazokku\allo-finance\src\main\java\com\allo\finance\strategy\SupportedCurrenciesFetcher.java
+C:\Users\Administrator\Documents\KERJA\2025\Kazokku\allo-finance\src\main\java\com\allo\finance\runner\FinanceDataRunner.java
+C:\Users\Administrator\Documents\KERJA\2025\Kazokku\allo-finance\src\main\java\com\allo\finance\controller\GlobalExceptionHandler.java
+C:\Users\Administrator\Documents\KERJA\2025\Kazokku\allo-finance\src\main\java\com\allo\finance\service\FinanceDataService.java
+C:\Users\Administrator\Documents\KERJA\2025\Kazokku\allo-finance\src\main\java\com\allo\finance\strategy\HistoricalIDRUSDFetcher.java
+C:\Users\Administrator\Documents\KERJA\2025\Kazokku\allo-finance\src\main\java\com\allo\finance\strategy\IDRDataFetcher.java
+C:\Users\Administrator\Documents\KERJA\2025\Kazokku\allo-finance\src\main\java\com\allo\finance\dto\ApiResponse.java
+C:\Users\Administrator\Documents\KERJA\2025\Kazokku\allo-finance\src\main\java\com\allo\finance\controller\FinanceController.java

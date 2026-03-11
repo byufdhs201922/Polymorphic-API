@@ -8,7 +8,9 @@ import com.allo.finance.strategy.SupportedCurrenciesFetcher;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Primary;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
@@ -27,17 +29,60 @@ import static org.mockito.Mockito.*;
 @SpringBootTest
 class FinanceDataRunnerIntegrationTest {
 
-    @MockBean
-    private WebClient webClient;
+    /**
+     * Provides a fully stubbed WebClient mock so the ApplicationRunner can
+     * complete its data-loading phase during context initialization without
+     * making real HTTP calls.
+     *
+     * This configuration runs before the ApplicationRunner, unlike @BeforeEach,
+     * which is why @MockBean with unstubbed stubs would fail here.
+     */
+    @TestConfiguration
+    static class WebClientStubConfig {
 
-    @MockBean
-    private WebClient.RequestHeadersUriSpec<?> requestHeadersUriSpec;
+        @Bean
+        @Primary
+        @SuppressWarnings({"unchecked", "rawtypes"})
+        WebClient stubWebClient() {
+            WebClient.RequestHeadersUriSpec uriSpec = mock(WebClient.RequestHeadersUriSpec.class);
+            WebClient.RequestHeadersSpec headersSpec = mock(WebClient.RequestHeadersSpec.class);
+            WebClient.ResponseSpec responseSpec = mock(WebClient.ResponseSpec.class);
+            WebClient webClientMock = mock(WebClient.class);
 
-    @MockBean
-    private WebClient.RequestHeadersSpec<?> requestHeadersSpec;
+            // Response 1: for HistoricalIDRUSDFetcher (called first)
+            Map<String, Object> historicalRates = new HashMap<>();
+            historicalRates.put("2024-01-02", Map.of("USD", 0.000064));
+            historicalRates.put("2024-01-03", Map.of("USD", 0.000063));
+            Map<String, Object> historicalResponse = new HashMap<>();
+            historicalResponse.put("base", "IDR");
+            historicalResponse.put("rates", historicalRates);
 
-    @MockBean
-    private WebClient.ResponseSpec responseSpec;
+            // Response 2: for LatestIDRRatesFetcher (called second)
+            Map<String, Object> latestRates = new HashMap<>();
+            latestRates.put("USD", 0.000061);
+            latestRates.put("EUR", 0.000056);
+            Map<String, Object> latestResponse = new HashMap<>();
+            latestResponse.put("base", "IDR");
+            latestResponse.put("date", "2024-01-05");
+            latestResponse.put("rates", latestRates);
+
+            // Response 3: for SupportedCurrenciesFetcher (called third)
+            Map<String, Object> currenciesResponse = new HashMap<>();
+            currenciesResponse.put("USD", "United States Dollar");
+            currenciesResponse.put("EUR", "Euro");
+            currenciesResponse.put("IDR", "Indonesian Rupiah");
+
+            when(webClientMock.get()).thenReturn(uriSpec);
+            when(uriSpec.uri(anyString())).thenReturn(headersSpec);
+            when(headersSpec.retrieve()).thenReturn(responseSpec);
+            when(responseSpec.bodyToMono(any(ParameterizedTypeReference.class)))
+                    .thenReturn(Mono.just(historicalResponse), 
+                               Mono.just(latestResponse), 
+                               Mono.just(currenciesResponse));
+
+            return webClientMock;
+        }
+    }
 
     @Autowired
     private FinanceDataStore financeDataStore;

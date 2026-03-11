@@ -1,0 +1,5 @@
+com\allo\finance\runner\FinanceDataRunnerIntegrationTest$WebClientStubConfig.class
+com\allo\finance\strategy\HistoricalIDRUSDFetcherTest.class
+com\allo\finance\strategy\SupportedCurrenciesFetcherTest.class
+com\allo\finance\runner\FinanceDataRunnerIntegrationTest.class
+com\allo\finance\strategy\LatestIDRRatesFetcherTest.class

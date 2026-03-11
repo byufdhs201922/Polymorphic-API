@@ -36,7 +36,7 @@ class HistoricalIDRUSDFetcherTest {
         fetcher = new HistoricalIDRUSDFetcher(webClient, properties);
     }
 
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings({"unchecked", "rawtypes"})
     @Test
     void fetchData_shouldReturnHistoricalDataWithResourceType() {
         Map<String, Object> ratesPerDate = new HashMap<>();
@@ -48,8 +48,8 @@ class HistoricalIDRUSDFetcherTest {
         apiResponse.put("rates", ratesPerDate);
 
         when(webClient.get()).thenReturn((WebClient.RequestHeadersUriSpec) requestHeadersUriSpec);
-        when(requestHeadersUriSpec.uri(anyString())).thenReturn((WebClient.RequestHeadersSpec) requestHeadersSpec);
-        when(requestHeadersSpec.retrieve()).thenReturn(responseSpec);
+        when(((WebClient.RequestHeadersUriSpec) requestHeadersUriSpec).uri(anyString())).thenReturn((WebClient.RequestHeadersSpec) requestHeadersSpec);
+        when(((WebClient.RequestHeadersSpec) requestHeadersSpec).retrieve()).thenReturn(responseSpec);
         when(responseSpec.bodyToMono(any(ParameterizedTypeReference.class))).thenReturn(Mono.just(apiResponse));
 
         Map<String, Object> result = fetcher.fetchData();

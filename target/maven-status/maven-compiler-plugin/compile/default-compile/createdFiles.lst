@@ -1,0 +1,17 @@
+com\allo\finance\controller\GlobalExceptionHandler.class
+com\allo\finance\strategy\LatestIDRRatesFetcher.class
+com\allo\finance\dto\ApiResponse.class
+com\allo\finance\service\FinanceDataStore.class
+com\allo\finance\strategy\HistoricalIDRUSDFetcher.class
+com\allo\finance\strategy\HistoricalIDRUSDFetcher$1.class
+com\allo\finance\strategy\IDRDataFetcher.class
+META-INF\spring-configuration-metadata.json
+com\allo\finance\strategy\SupportedCurrenciesFetcher$1.class
+com\allo\finance\service\FinanceDataService.class
+com\allo\finance\config\FrankfurterProperties.class
+com\allo\finance\AlloFinanceApplication.class
+com\allo\finance\runner\FinanceDataRunner.class
+com\allo\finance\strategy\SupportedCurrenciesFetcher.class
+com\allo\finance\config\WebClientFactoryBean.class
+com\allo\finance\strategy\LatestIDRRatesFetcher$1.class
+com\allo\finance\controller\FinanceController.class

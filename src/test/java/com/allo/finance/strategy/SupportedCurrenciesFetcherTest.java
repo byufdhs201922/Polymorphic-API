@@ -31,7 +31,7 @@ class SupportedCurrenciesFetcherTest {
         fetcher = new SupportedCurrenciesFetcher(webClient);
     }
 
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings({"unchecked", "rawtypes"})
     @Test
     void fetchData_shouldReturnCurrenciesWithCountAndResourceType() {
         Map<String, Object> apiResponse = new HashMap<>();
@@ -40,8 +40,8 @@ class SupportedCurrenciesFetcherTest {
         apiResponse.put("IDR", "Indonesian Rupiah");
 
         when(webClient.get()).thenReturn((WebClient.RequestHeadersUriSpec) requestHeadersUriSpec);
-        when(requestHeadersUriSpec.uri(anyString())).thenReturn((WebClient.RequestHeadersSpec) requestHeadersSpec);
-        when(requestHeadersSpec.retrieve()).thenReturn(responseSpec);
+        when(((WebClient.RequestHeadersUriSpec) requestHeadersUriSpec).uri(anyString())).thenReturn((WebClient.RequestHeadersSpec) requestHeadersSpec);
+        when(((WebClient.RequestHeadersSpec) requestHeadersSpec).retrieve()).thenReturn(responseSpec);
         when(responseSpec.bodyToMono(any(ParameterizedTypeReference.class))).thenReturn(Mono.just(apiResponse));
 
         Map<String, Object> result = fetcher.fetchData();

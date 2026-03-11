@@ -18,7 +18,7 @@
     <description>Allo Bank Backend Developer Take-Home Test</description>
 
     <properties>
-        <java.version>21</java.version>
+        <java.version>11</java.version>
     </properties>
 
     <dependencies>

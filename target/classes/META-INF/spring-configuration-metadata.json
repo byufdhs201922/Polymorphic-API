@@ -1,0 +1,27 @@
+{
+  "groups": [
+    {
+      "name": "frankfurter",
+      "type": "com.allo.finance.config.FrankfurterProperties",
+      "sourceType": "com.allo.finance.config.FrankfurterProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "frankfurter.base-url",
+      "type": "java.lang.String",
+      "sourceType": "com.allo.finance.config.FrankfurterProperties"
+    },
+    {
+      "name": "frankfurter.historical-end-date",
+      "type": "java.lang.String",
+      "sourceType": "com.allo.finance.config.FrankfurterProperties"
+    },
+    {
+      "name": "frankfurter.historical-start-date",
+      "type": "java.lang.String",
+      "sourceType": "com.allo.finance.config.FrankfurterProperties"
+    }
+  ],
+  "hints": []
+}
